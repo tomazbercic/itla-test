@@ -318,7 +318,7 @@ details.arts>summary:hover{background:var(--petrol-2)}
 .src{font-size:.88rem;color:var(--ink-2);margin:10px 0 12px}
 .art-metrics{list-style:none;padding:12px 0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.86rem;color:var(--muted)}
-.art-metrics b{color:var(--ink);font-weight:600}
+.art-metrics li>b{color:var(--ink);font-weight:600}
 figure.lead{margin:0 0 30px}
 figure.lead img{width:100%;aspect-ratio:1110/520;object-fit:cover;display:block}
 .art h2{font-family:var(--serif);font-weight:400;color:var(--petrol);font-size:1.55rem;line-height:1.25;margin:2em 0 .6em;
@@ -330,14 +330,30 @@ figure.lead img{width:100%;aspect-ratio:1110/520;object-fit:cover;display:block}
 .art p{color:#26303a;line-height:1.75;margin:0 0 1.05em}
 .art blockquote{margin:1.2em 0;padding:4px 0 4px 20px;border-left:3px solid var(--orange);font-family:var(--serif);
   font-style:italic;color:var(--ink-2);line-height:1.65}
+.art,.prose{overflow-wrap:anywhere}
+.art-body ul{margin:0 0 1.05em;padding-left:1.25em}
+.art-body ul li{color:#26303a;line-height:1.65;margin:.35em 0}
+.art-body ul li::marker{color:var(--petrol)}
+/* introduction to the issue printed before the article (early issues) */
+.issue-intro{background:var(--grey);padding:22px 26px 10px;margin:0 0 30px}
+.issue-intro h3{margin-top:0}
+.issue-intro .by{font-size:.9rem;color:var(--muted);margin:0 0 1em}
 .chips{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{font-size:.8rem;color:var(--petrol);background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:5px 13px}
 .fig{margin:2em 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
 .fig-imgs{display:flex;gap:10px;align-items:flex-start}
 .fig-imgs a{flex:1 1 0;display:block;cursor:zoom-in}
 .fig-imgs img{width:100%;height:auto}
+.fig-imgs+.fig-imgs{margin-top:10px}
 .fig figcaption{font-size:.86rem;color:var(--ink-2);line-height:1.55;margin-top:12px}
 .fig figcaption b{color:var(--petrol);font-weight:600}
+/* then and now: two photos of one place in a single figure; upright photos side by side, wide ones stacked */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.compare.wide{grid-template-columns:1fr;gap:18px}
+.compare figure{margin:0}
+.compare a{display:block;cursor:zoom-in}
+.compare img{width:100%;height:auto}
+.compare figcaption{margin-top:8px}
 .notice{background:#fff7ec;border-left:3px solid var(--orange);padding:16px 18px;margin:24px 0;font-size:.95rem}
 .refs ol{padding-left:1.4em;margin:0}
 .refs li{font-size:.88rem;line-height:1.6;color:var(--ink-2);margin-bottom:.7em;word-break:break-word}
@@ -465,7 +481,9 @@ figure.lead img{width:100%;aspect-ratio:1110/520;object-fit:cover;display:block}
   .about-dl{grid-template-columns:1fr}
   .proc-row{grid-template-columns:90px 1fr;gap:16px}
   .proc-row img{width:90px}
-  .fig-imgs{flex-direction:column}
+  .fig:not(.grid) .fig-imgs{flex-direction:column}
+  .fig.grid .fig-imgs{gap:6px}
+  .fig.grid .fig-imgs+.fig-imgs{margin-top:6px}
 }
 
 /* ---------- homepage: latest issue per journal ---------- */
@@ -535,8 +553,8 @@ details.arts[open] .hd{display:inline}
 .dots{position:absolute;z-index:3;left:var(--gut);bottom:16px;display:flex;gap:6px}
 .dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(255,255,255,.8);background:transparent;padding:0;cursor:pointer}
 .dot.is-on{background:#fff}
-.hero.rot .in{padding-bottom:44px}
-.home-hero.rot .in{padding-bottom:64px}
+.hero.rot .in{padding-bottom:72px}
+.home-hero.rot .in{padding-bottom:72px}
 /* reading progress (article pages) */
 .progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:0;background:var(--orange);z-index:60}
 .toc a.active{color:var(--petrol);font-weight:600;border-left:3px solid var(--orange);padding-left:8px}
@@ -576,7 +594,7 @@ details.arts[open] .hd{display:inline}
   .nav .search{display:inline-flex}
   .home-hero .in,.hero .in{padding-top:36px}
   .home-hero .eyebrow{font-size:1.15rem}
-  .home-hero.rot .in,.hero.rot .in{padding-bottom:84px}
+  .home-hero.rot .in,.hero.rot .in{padding-bottom:94px}
   .slide-cap{left:var(--gut);right:var(--gut);max-width:none;text-align:left;bottom:30px}
   .dots{left:var(--gut);bottom:12px}
 }
@@ -636,6 +654,9 @@ dialog.gform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .gf-act{display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:#fff;padding:12px 0 22px;margin-top:-4px;border-top:1px solid #eef0f2}
 .gf-act .pill{border:0;cursor:pointer}
 .gf-act .pill.line{background:#fff;border:1px solid #c9cfd3;color:#333}
+/* phones and tablets: below the footer instead of floating over the content */
+@media (max-width:860px){.report-btn:not([hidden]){position:static;display:block;width:100%;border:0;border-top:1px solid rgba(255,255,255,.2);
+  border-radius:0;background:var(--petrol);color:#fff;opacity:1;text-align:left;font-size:.86rem;padding:16px var(--gut) 20px;backdrop-filter:none}}
 @media print{.report-btn{display:none}}
 
 /* downloads on the instructions page */
@@ -644,3 +665,82 @@ dialog.gform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   font-size:.9rem;font-weight:500;text-decoration:none;color:var(--petrol)}
 .prose a.dl::before{content:"\2193";font-weight:700}
 .prose a.dl:hover{background:var(--petrol);color:#fff}
+
+/* ================= 2026-12: legibility, one button style, compact phone layout ================= */
+/* --orange stays for lines and buttons; --orange-t is the same hue dark enough for small text (4.9:1) */
+:root{--orange-t:#a85400;--doi:#2077b3}
+.kicker,.ed-kick,.meta-top .type,.alist .ty,.prose ul.people .role,.proc-row .kicker{color:var(--orange-t)}
+.publish .kicker,.proc .no{color:#ffb35c}
+.kicker,.ed-kick,.meta-top,.meta-top .oa,.alist .ty,.facts-row dt,.about-dl dt,.toc h4,.foot-cols h4,.proc .no,.jcard .kicker,details.arts>summary,details.arts .tog{text-transform:none;letter-spacing:0;font-size:.86rem;font-weight:600}
+.facts-row dt,.about-dl dt{font-weight:500}
+.foot-cols h4{color:#cfe0e9}
+.pill,.btn-dl,.btn-ghost{text-transform:none;letter-spacing:0;border-radius:4px;font-weight:600;font-size:.94rem;padding:11px 20px;line-height:1.3}
+.pill.small,.li-act .pill,.jact .pill,.nav .apply,.jnav .submit .pill{font-size:.86rem;padding:9px 16px}
+.pill.orange,.btn-dl{background:var(--orange);color:#02364f}
+.pill.orange:hover,.btn-dl:hover{background:#ffa033;color:#02364f}
+.nav .apply:hover{color:#02364f}
+.crumbs{background:var(--petrol-2)}
+.crumbs a,.crumbs span.sep{color:#fff}
+.figures-bar .in{padding-left:var(--gut)}
+.figures-bar .in>div:first-child{padding-left:0}
+.card h3{font-size:1.25rem}.card .authors,.card .abs{font-size:.92rem}
+.card .foot,.sec-head .sub,.li-t p{font-size:.86rem}
+.li-head{border-left:0}
+.li-t .issn{color:var(--muted)}
+.doi{font-size:.78rem}
+/* an issue with a single article: the card takes the whole row */
+.cards.one{grid-template-columns:1fr}
+.cards.one .card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.cards.one .card-img{aspect-ratio:3/2}
+.cards.one .card-body{padding:30px 34px 26px}
+.cards.one .card h3{font-size:1.7rem;line-height:1.2}
+.cards.one .abs{-webkit-line-clamp:9;font-size:1rem}
+/* article text: 18 px, about 75 characters per line */
+.art-body>p,.art-body>ul,.art-body>section>p,.art .abstract p{font-size:1.125rem;line-height:1.65;max-width:68ch}
+.art-body>h2,.art-body>h3{max-width:34em}
+.art .src{font-size:.94rem}.art-metrics{font-size:.92rem}
+.art-phone-act,.nav .menu,.nav .apply-m{display:none}
+.nav-links{display:contents}
+.chips{margin-bottom:26px}
+.report-btn{opacity:1;background:#fff}
+/* menu button instead of a wrapped navigation */
+@media (max-width:760px){
+  .site-head{position:relative;z-index:30}
+  .site-head .in{flex-wrap:nowrap;padding-top:10px;padding-bottom:10px;align-items:center}
+  .logo img{height:40px}
+  .nav{flex-wrap:nowrap;gap:4px;padding:0}
+  .nav .apply{display:none}
+  .nav .search{display:inline-flex;padding:14px}
+  .nav .menu{display:inline-flex;align-items:center;gap:8px;background:none;border:0;color:#fff;font:600 .94rem var(--sans);padding:12px 0 12px 8px;cursor:pointer}
+  .nav-links{display:none}
+  .menu-open .nav-links{display:block;position:absolute;left:0;right:0;top:100%;background:var(--petrol);border-top:1px solid rgba(255,255,255,.18);
+    padding:6px var(--gut) 14px;box-shadow:0 14px 24px rgba(3,40,60,.3)}
+  .nav-links a{display:block;padding:13px 0;font-size:1.06rem;opacity:1;border-bottom:1px solid rgba(255,255,255,.14)}
+  .nav-links .apply-m{display:block;border-bottom:0;color:#ffb35c}
+}
+@media (max-width:760px) and (scripting:none){.nav .menu{display:none}.site-head .in{flex-wrap:wrap}.nav-links{display:flex;flex-wrap:wrap;gap:0 14px}.nav-links a{border:0;padding:6px 0}}
+@media (max-width:1060px) and (min-width:621px){.figures-bar:not(.four) .in>div:nth-child(3n+1){padding-left:0}}
+@media (max-width:620px){
+  .figures-bar:not(.four) .in>div:nth-child(3n+1),.figures-bar.four .in>div:nth-child(2n+1){padding-left:0}
+  .editorial+.cards .card:first-child{border-top:0;padding-top:0}
+  .cards{gap:0}
+  .cards .card{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:16px;border:0;border-top:1px solid var(--line);padding:18px 0;box-shadow:none}
+  .cards .card:last-child{border-bottom:1px solid var(--line)}
+  .cards .card.noimg{grid-template-columns:1fr}
+  .cards .card-img{order:2;aspect-ratio:1;align-self:start}
+  .cards .card-body{padding:0}
+  .card .meta-top{margin-bottom:4px}
+  .card h3{font-size:1.12rem;line-height:1.3;margin-bottom:6px}
+  .card .authors{font-size:.86rem;margin-bottom:6px}
+  .card .abs,.card .foot .doi{display:none}
+  .card .foot{border:0;padding:0;margin:0}
+  .cards.one .card{grid-template-columns:1fr;gap:14px}
+  .cards.one .card-img{order:0;aspect-ratio:3/2}
+  .cards.one .card h3{font-size:1.4rem}
+  .li-issue{margin-bottom:40px}
+  .art-side{display:none}
+  .art-phone-act{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 20px}
+  .art-phone-act .btn-dl,.art-phone-act .btn-ghost{padding:13px 8px;font-size:.92rem}
+  .art-body>p,.art .abstract p{font-size:1.0625rem}
+}
+@media (max-width:760px) and (min-width:621px){.cards.one .card{grid-template-columns:1fr}}

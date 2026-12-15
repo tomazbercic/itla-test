@@ -1,7 +1,7 @@
 /* ITLA site behaviour: search, sticky journal tabs, figure lightbox, copy citation */
 (function () {
-  var me = document.currentScript || document.querySelector('script[src$="site.js"]');
-  var root = me ? me.getAttribute('src').replace(/assets\/site\.js$/, '') : '';
+  var me = document.currentScript || document.querySelector('script[src*="assets/site.js"]');
+  var root = me ? me.getAttribute('src').replace(/assets\/site\.js(\?.*)?$/, '') : '';
 
   /* compact Submit button when the journal tabs stick */
   var n = document.getElementById('jnav');
@@ -9,6 +9,15 @@
     var s = document.createElement('div'); s.style.height = '1px';
     n.parentNode.insertBefore(s, n);
     new IntersectionObserver(function (e) { n.classList.toggle('stuck', !e[0].isIntersecting); }).observe(s);
+  }
+
+  /* phone menu */
+  var mb = document.querySelector('.nav .menu');
+  if (mb) {
+    var setMenu = function (on) { mb.setAttribute('aria-expanded', on ? 'true' : 'false'); document.querySelector('.site-head').classList.toggle('menu-open', on); };
+    mb.addEventListener('click', function () { setMenu(mb.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.nav .menu')) setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && mb.getAttribute('aria-expanded') === 'true') { setMenu(false); mb.focus(); } });
   }
 
   /* search */
