@@ -98,11 +98,19 @@
       slides[i].classList.add('is-on'); if (dots[i]) dots[i].classList.add('is-on');
       if (cap) { cap.innerHTML = slides[i].dataset.cap; cap.href = slides[i].dataset.href; }
     }
-    function start() { if (!still) { clearInterval(timer); timer = setInterval(function () { show(i + 1); }, 4000); } }
+    // a plain cross-fade, so it also runs for visitors with animations switched off in the system (Windows setting);
+    // it waits only while the pointer is on the dots or on the caption, whose link would otherwise change under it
+    var over = false;
+    function start() { clearInterval(timer); if (!over) timer = setInterval(function () { show(i + 1); }, 4000); }
     load(slides[1]);
     dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
-    h.addEventListener('mouseenter', function () { clearInterval(timer); });
-    h.addEventListener('mouseleave', start);
+    [h.querySelector('.dots'), cap].forEach(function (el) {
+      if (!el) return;
+      el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; clearInterval(timer); } });
+      el.addEventListener('pointerleave', function () { over = false; start(); });
+      el.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) { over = true; clearInterval(timer); } });
+      el.addEventListener('focusout', function () { over = false; start(); });
+    });
     start();
   });
 
