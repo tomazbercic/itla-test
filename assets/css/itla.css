@@ -354,6 +354,26 @@ figure.lead img{width:100%;aspect-ratio:1110/520;object-fit:cover;display:block}
 .compare a{display:block;cursor:zoom-in}
 .compare img{width:100%;height:auto}
 .compare figcaption{margin-top:8px}
+/* plates printed side by side: every plate keeps its own caption */
+.fig-set{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px;align-items:start}
+.fig-set figure{margin:0}
+.fig-set a{display:block;cursor:zoom-in}
+.fig-set img{width:100%;height:auto}
+.fig-set figcaption{margin-top:8px}
+.fig.tall{max-width:560px}
+figure.lead figcaption{font-size:.86rem;color:var(--ink-2);margin-top:8px}
+/* poem */
+.verse{margin:0 0 2em;padding:4px 0 4px 24px;border-left:3px solid var(--orange);font-family:var(--serif);color:var(--ink-2)}
+.verse h4{font-weight:400;font-size:1.18rem;color:var(--petrol);margin:0 0 .8em}
+.art .verse p{font-style:italic;line-height:1.6;margin:0 0 1em;color:var(--ink-2)}
+.verse figcaption{font-size:.95rem}
+/* index of the figures ("List of plants") */
+.ix{columns:2;column-gap:32px}
+.art-body .ix{list-style:none;padding:0}
+.art-body .ix li{display:flex;justify-content:space-between;gap:12px;break-inside:avoid;font-size:.86rem;line-height:1.45;margin:0;padding:5px 0;border-bottom:1px solid var(--line)}
+.ix .n{white-space:nowrap}
+.ix .n a{padding:0 2px}
+.art-body p.ix-note{font-size:.95rem}
 .notice{background:#fff7ec;border-left:3px solid var(--orange);padding:16px 18px;margin:24px 0;font-size:.95rem}
 .refs ol{padding-left:1.4em;margin:0}
 .refs li{font-size:.88rem;line-height:1.6;color:var(--ink-2);margin-bottom:.7em;word-break:break-word}
@@ -482,6 +502,7 @@ figure.lead img{width:100%;aspect-ratio:1110/520;object-fit:cover;display:block}
   .proc-row{grid-template-columns:90px 1fr;gap:16px}
   .proc-row img{width:90px}
   .fig:not(.grid) .fig-imgs{flex-direction:column}
+  .fig:not(.grid) .fig-imgs a{flex:none;width:100%}  /* keeps the height free before a photo is loaded */
   .fig.grid .fig-imgs{gap:6px}
   .fig.grid .fig-imgs+.fig-imgs{margin-top:6px}
 }
@@ -743,4 +764,5 @@ dialog.gform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
   .art-phone-act .btn-dl,.art-phone-act .btn-ghost{padding:13px 8px;font-size:.92rem}
   .art-body>p,.art .abstract p{font-size:1.0625rem}
 }
+@media (max-width:620px){.ix{columns:1}.fig-set{gap:18px 10px}.fig-set figcaption{font-size:.78rem}}
 @media (max-width:760px) and (min-width:621px){.cards.one .card{grid-template-columns:1fr}}
